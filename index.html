@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription Université</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #1a2a6c, #2d4373); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .container { background: white; max-width: 800px; width: 100%; padding: 40px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        h1 { color: #1a2a6c; font-size: 28px; border-bottom: 4px solid #ffd700; padding-bottom: 15px; margin-bottom: 25px; }
+        .subtitle { color: #555; margin-bottom: 25px; font-size: 14px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; color: #333; margin-bottom: 6px; font-size: 14px; }
+        label .required { color: red; }
+        input, select, textarea { width: 100%; padding: 12px 15px; border: 2px solid #ddd; border-radius: 10px; font-size: 15px; transition: 0.3s; }
+        input:focus, select:focus, textarea:focus { border-color: #1a2a6c; outline: none; box-shadow: 0 0 0 3px rgba(26,42,108,0.1); }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .file-upload { border: 2px dashed #ddd; padding: 20px; text-align: center; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+        .file-upload:hover { border-color: #1a2a6c; background: #f8f9ff; }
+        .file-upload input { display: none; }
+        .btn { background: #1a2a6c; color: white; padding: 15px 40px; border: none; border-radius: 50px; font-size: 18px; font-weight: 600; cursor: pointer; transition: 0.3s; width: 100%; }
+        .btn:hover { background: #ffd700; color: #1a2a6c; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(26,42,108,0.3); }
+        .message { margin-top: 20px; padding: 15px; border-radius: 10px; display: none; }
+        .message.success { display: block; background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .message.error { display: block; background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        @media (max-width: 600px) { .row { grid-template-columns: 1fr; } .container { padding: 20px; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🎓 Inscription Université 2026-2027</h1>
+    <p class="subtitle">Tous les champs avec <span style="color:red;">*</span> sont obligatoires</p>
+
+    <form id="inscriptionForm">
+        <div class="row">
+            <div class="form-group"><label>Prénom <span class="required">*</span></label><input type="text" id="prenom" required></div>
+            <div class="form-group"><label>Nom <span class="required">*</span></label><input type="text" id="nom" required></div>
+        </div>
+        <div class="form-group"><label>Email <span class="required">*</span></label><input type="email" id="email" required></div>
+        <div class="form-group"><label>Téléphone</label><input type="tel" id="telephone"></div>
+        <div class="form-group"><label>Filière choisie <span class="required">*</span></label>
+            <select id="filiere" required>
+                <option value="">-- Sélectionnez --</option>
+                <option>Informatique - Licence</option>
+                <option>Droit - Licence</option>
+                <option>Médecine - 1ère année</option>
+                <option>Économie - Licence</option>
+                <option>Arts & Design - Licence</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Pièces jointes</label>
+            <div class="file-upload" onclick="document.getElementById('cv').click()">
+                📎 Cliquez pour déposer votre CV + lettre de motivation (PDF)
+                <input type="file" id="cv" accept=".pdf" multiple>
+            </div>
+        </div>
+        <div class="form-group"><label>Message complémentaire</label><textarea id="message" rows="3" placeholder="Informations supplémentaires..."></textarea></div>
+        <div class="form-group" style="display:flex; align-items:center; gap:10px;">
+            <input type="checkbox" id="cgv" style="width:auto;" required>
+            <label style="margin:0; font-weight:400;">J'accepte que mes données soient traitées pour l'inscription <span class="required">*</span></label>
+        </div>
+        <button type="submit" class="btn">📨 Envoyer ma candidature</button>
+        <div id="responseMessage" class="message"></div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('inscriptionForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const prenom = document.getElementById('prenom').value.trim();
+        const nom = document.getElementById('nom').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const filiere = document.getElementById('filiere').value;
+        const cgv = document.getElementById('cgv').checked;
+        const msg = document.getElementById('responseMessage');
+
+        if (!prenom || !nom || !email || !filiere || !cgv) {
+            msg.className = 'message error';
+            msg.textContent = '❌ Veuillez remplir tous les champs obligatoires (*)';
+            return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+            msg.className = 'message error';
+            msg.textContent = '❌ Email invalide (ex: nom@domaine.com)';
+            return;
+        }
+        msg.className = 'message success';
+        msg.textContent = '✅ Candidature envoyée avec succès ! Vous recevrez un email de confirmation sous 48h.';
+        console.log('Données soumises :', { prenom, nom, email, filiere });
+    });
+</script>
+</body>
+</html>
